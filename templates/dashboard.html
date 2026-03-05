@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Expected This Month</h5>
+                <p class="card-text fs-3">${{ '{:,.2f}'.format(expected) }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Received This Month</h5>
+                <p class="card-text fs-3">${{ '{:,.2f}'.format(received) }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Outstanding</h5>
+                <p class="card-text fs-3">${{ '{:,.2f}'.format(outstanding) }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>Buildings</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Building Name</th>
+            <th>Address</th>
+            <th>Units</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for building in buildings %}
+        <tr>
+            <td><a href="/buildings/{{ building.id }}">{{ building.name }}</a></td>
+            <td>{{ building.address }}</td>
+            <td>{{ building.units|length }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

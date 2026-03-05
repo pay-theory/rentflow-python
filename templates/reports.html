@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Reports</h1>
+
+<h2>Rent Collection by Building</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Building</th>
+            <th>Expected</th>
+            <th>Received</th>
+            <th>Outstanding</th>
+            <th>Collection Rate</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in building_data %}
+        <tr>
+            <td>{{ b.name }}</td>
+            <td>${{ '{:,.2f}'.format(b.expected) }}</td>
+            <td>${{ '{:,.2f}'.format(b.received) }}</td>
+            <td>${{ '{:,.2f}'.format(b.outstanding) }}</td>
+            <td>{{ '{:.1f}'.format(b.rate) }}%</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Monthly Collection Trend</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Month</th>
+            <th>Expected</th>
+            <th>Received</th>
+            <th>Collection Rate</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in monthly_data %}
+        <tr>
+            <td>{{ m.month }}</td>
+            <td>${{ '{:,.2f}'.format(m.expected) }}</td>
+            <td>${{ '{:,.2f}'.format(m.received) }}</td>
+            <td>{{ '{:.1f}'.format(m.rate) }}%</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

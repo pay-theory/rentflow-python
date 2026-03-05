@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Record New Payment</h1>
+
+{% if errors %}
+<div class="alert alert-danger">
+    <ul>
+        {% for e in errors %}
+        <li>{{ e }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<form method="POST" action="/payments">
+    <div class="mb-3">
+        <label for="tenant_id" class="form-label">Tenant</label>
+        <select name="tenant_id" id="tenant_id" class="form-select">
+            <option value="">-- Select Tenant --</option>
+            {% for tenant in tenants %}
+            <option value="{{ tenant.id }}" {% if form_data.get('tenant_id') == tenant.id|string %}selected{% endif %}>
+                {{ tenant.first_name }} {{ tenant.last_name }} (Unit {{ tenant.unit.unit_number }})
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="amount" class="form-label">Amount</label>
+        <input type="number" name="amount" id="amount" class="form-control" step="0.01" min="0.01" required
+               value="{{ form_data.get('amount', '') }}">
+    </div>
+
+    <div class="mb-3">
+        <label for="payment_date" class="form-label">Date</label>
+        <input type="date" name="payment_date" id="payment_date" class="form-control" required
+               value="{{ form_data.get('payment_date', '') }}">
+    </div>
+
+    <div class="mb-3">
+        <label for="method" class="form-label">Method</label>
+        <select name="method" id="method" class="form-select">
+            <option value="check" {% if form_data.get('method') == 'check' %}selected{% endif %}>check</option>
+            <option value="cash" {% if form_data.get('method') == 'cash' %}selected{% endif %}>cash</option>
+            <option value="transfer" {% if form_data.get('method') == 'transfer' %}selected{% endif %}>transfer</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="status" class="form-label">Status</label>
+        <select name="status" id="status" class="form-select">
+            <option value="received" {% if form_data.get('status') == 'received' %}selected{% endif %}>received</option>
+            <option value="pending" {% if form_data.get('status') == 'pending' %}selected{% endif %}>pending</option>
+            <option value="late" {% if form_data.get('status') == 'late' %}selected{% endif %}>late</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="notes" class="form-label">Notes</label>
+        <textarea name="notes" id="notes" class="form-control" rows="3">{{ form_data.get('notes', '') }}</textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Record Payment</button>
+</form>
+{% endblock %}

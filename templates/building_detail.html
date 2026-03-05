@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ building.name }}</h1>
+<p>{{ building.address }}</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Unit</th>
+            <th>Tenant</th>
+            <th>Monthly Rent</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in unit_data %}
+        <tr>
+            <td><a href="/units/{{ item.unit.id }}">{{ item.unit.unit_number }}</a></td>
+            <td>{% if item.tenant %}{{ item.tenant.first_name }} {{ item.tenant.last_name }}{% else %}Vacant{% endif %}</td>
+            <td>${{ '{:,.2f}'.format(item.unit.monthly_rent) }}</td>
+            <td>
+                {% if item.status == 'received' %}
+                    <span class="badge bg-success">Received</span>
+                {% elif item.status == 'pending' %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% elif item.status == 'late' %}
+                    <span class="badge bg-danger">Late</span>
+                {% else %}
+                    <span class="badge bg-secondary">No Payment</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
